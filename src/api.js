@@ -1,7 +1,7 @@
 // Minimal API client settings for the demo mobile app.
 
 const API_BASE_URL = 'https://api.example.com/v1';
-const TIMEOUT_MS = 5000;
+const TIMEOUT_MS = 10000;
 
 function buildUrl(path, params = {}) {
   const url = new URL(path.replace(/^\//, ''), API_BASE_URL + '/');
