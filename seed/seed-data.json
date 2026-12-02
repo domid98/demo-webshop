@@ -1,0 +1,100 @@
+{
+  "labels": [
+    { "name": "bug", "color": "d73a4a", "description": "Something does not work" },
+    { "name": "feature", "color": "0e8a16", "description": "New functionality" },
+    { "name": "ios", "color": "5319e7", "description": "iOS-specific" },
+    { "name": "android", "color": "1d76db", "description": "Android-specific" },
+    { "name": "priority: high", "color": "b60205", "description": "Needs attention soon" },
+    { "name": "test-data", "color": "fbca04", "description": "Dummy content for backup testing" }
+  ],
+  "milestones": [
+    { "title": "Sprint 23", "description": "Login and profile improvements", "due_on": "2026-12-12T00:00:00Z" },
+    { "title": "Sprint 24", "description": "Notifications", "due_on": "2026-12-26T00:00:00Z" }
+  ],
+  "issues": [
+    {
+      "title": "App crashes when the email field is empty",
+      "body": "Steps: open sign-up, leave email empty, tap Continue.\n\n**Expected:** validation message.\n\n_Test data only._",
+      "labels": ["bug", "priority: high", "android", "test-data"],
+      "milestone": "Sprint 23",
+      "assign_to_me": true,
+      "comments": ["Only on Android 14.", "Fix is in review."]
+    },
+    {
+      "title": "Show first name on the home screen",
+      "body": "Greet the user with their first name instead of the full name.\n\n_Test data only._",
+      "labels": ["feature", "test-data"],
+      "milestone": "Sprint 23",
+      "assign_to_me": true,
+      "comments": ["Design approved."],
+      "closed": "completed"
+    },
+    {
+      "title": "Push notification settings",
+      "body": "Users should be able to turn notifications on and off per category.\n\n_Test data only._",
+      "labels": ["feature", "ios", "android", "test-data"],
+      "milestone": "Sprint 24",
+      "comments": ["Categories: orders, offers, account."]
+    },
+    {
+      "title": "Dark mode colors are hard to read on iOS",
+      "body": "Grey text on the settings screen has low contrast in dark mode.\n\n_Test data only._",
+      "labels": ["bug", "ios", "test-data"],
+      "milestone": "Sprint 24"
+    },
+    {
+      "title": "Increase API timeout for slow networks",
+      "body": "Requests time out after 5 seconds on slow mobile networks. Suggest 10 seconds.\n\n_Test data only._",
+      "labels": ["bug", "test-data"],
+      "assign_to_me": true,
+      "comments": ["Agreed, 10 seconds is fine."]
+    },
+    {
+      "title": "Old onboarding screens",
+      "body": "Remove the onboarding screens from the 2024 version.\n\n_Test data only._",
+      "labels": ["test-data"],
+      "comments": ["Already removed in another change."],
+      "closed": "not_planned"
+    }
+  ],
+  "pull_requests": [
+    {
+      "branch": "fix/api-timeout",
+      "title": "Increase API timeout to 10 seconds",
+      "body": "Raises the request timeout for slow mobile networks.\n\n_Test data only._",
+      "closes_issue": "Increase API timeout for slow networks",
+      "labels": ["bug", "test-data"],
+      "merge": true,
+      "files": [
+        {
+          "path": "src/api.js",
+          "commit_message": "Increase API timeout to 10 seconds",
+          "content": "// Minimal API client settings for the demo mobile app.\n\nconst API_BASE_URL = 'https://api.example.com/v1';\nconst TIMEOUT_MS = 10000;\n\nfunction buildUrl(path, params = {}) {\n  const url = new URL(path.replace(/^\\//, ''), API_BASE_URL + '/');\n  for (const [key, value] of Object.entries(params)) {\n    url.searchParams.set(key, value);\n  }\n  return url.toString();\n}\n\nmodule.exports = { API_BASE_URL, TIMEOUT_MS, buildUrl };\n"
+        }
+      ],
+      "review_comment": "Approved from my side."
+    },
+    {
+      "branch": "feature/notification-settings",
+      "title": "Notification settings per category (draft)",
+      "body": "Adds notification preferences per category. Work in progress.\n\n_Test data only._",
+      "closes_issue": "Push notification settings",
+      "labels": ["feature", "test-data"],
+      "merge": false,
+      "files": [
+        {
+          "path": "src/notifications.js",
+          "commit_message": "Add notification preferences",
+          "content": "// Notification preferences for the demo mobile app (work in progress).\n\nconst CATEGORIES = ['orders', 'offers', 'account'];\n\nfunction defaultPreferences() {\n  return Object.fromEntries(CATEGORIES.map((c) => [c, true]));\n}\n\nfunction setPreference(prefs, category, enabled) {\n  if (!CATEGORIES.includes(category)) {\n    throw new Error(`Unknown category: ${category}`);\n  }\n  return { ...prefs, [category]: Boolean(enabled) };\n}\n\nmodule.exports = { CATEGORIES, defaultPreferences, setPreference };\n"
+        }
+      ],
+      "comments": ["Waiting for the final list of categories from design."]
+    }
+  ],
+  "release": {
+    "tag": "v0.9.0",
+    "name": "Demo Mobile App v0.9.0 (beta)",
+    "body": "Beta release of the demo mobile app.\n\n## Included\n- Sign-up with email validation\n- First name on home screen\n- Longer API timeout\n\n_Test data only._",
+    "assets": ["seed/assets/mobile-app-v0.9.0-release-notes.txt"]
+  }
+}

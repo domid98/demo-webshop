@@ -1,0 +1,9 @@
+{
+  "name": "demo-mobile-app",
+  "version": "0.9.0",
+  "description": "Dummy mobile app backend for backup and restore testing",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

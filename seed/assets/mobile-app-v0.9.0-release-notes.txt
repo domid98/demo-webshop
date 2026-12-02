@@ -1,0 +1,7 @@
+Demo Mobile App v0.9.0 (beta) - release notes (dummy file attached to a release for backup testing)
+
+- Sign-up with email validation
+- First name on home screen
+- Longer API timeout
+
+Test data only.
